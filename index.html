@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pangui · Prevención de Sismos</title>
+
+  <!-- Librerías A-Frame y AR.js -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/2.2.1/aframe/build/aframe-ar.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>🦦 Pangui — Simulador AR de Prevención Sísmica</h1>
+    <p id="status">📷 Solicitando acceso a la cámara...</p>
+  </header>
+
+  <!-- Escena A-Frame -->
+  <a-scene
+      embedded
+      arjs="sourceType: webcam; debugUIEnabled: false;"
+      vr-mode-ui="enabled: false">
+
+    <!-- Marcador generado (coloca aquí tu marker.patt) -->
+    <a-marker type="pattern" url="assets/marker.patt" id="panguiMarker">
+
+      <!-- Imagen de Pangui -->
+      <a-image src="assets/pangui.png"
+               position="0 0 0"
+               rotation="-90 0 0"
+               width="1.8" height="1.8"
+               transparent="true"
+               id="panguiImg">
+      </a-image>
+
+      <!-- Texto animado con mensaje -->
+      <a-entity id="panguiText"
+                position="0 1.4 0"
+                rotation="-90 0 0"
+                text="value: Hola, soy Pangui 🦦!; align: center; color: #fff; width: 3; wrapCount: 40;">
+      </a-entity>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <!-- Panel inferior -->
+  <footer>
+    <div id="infoBox">
+      <h2>Consejos de Pangui:</h2>
+      <ul id="tips">
+        <li>Agáchate, cúbrete y afírmate.</li>
+        <li>Aléjate de ventanas o vidrios.</li>
+        <li>Ubica las zonas seguras previamente.</li>
+      </ul>
+      <button id="voiceBtn">🔊 Escuchar</button>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
